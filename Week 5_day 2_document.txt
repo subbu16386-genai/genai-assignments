@@ -1,0 +1,55 @@
+Basic QA Interview Questions and Answers
+
+1. What is software testing?
+Software testing is the process of checking an application to find defects and to confirm that it meets the requirements.
+
+2. What is the difference between QA and QC?
+Quality Assurance (QA) is process oriented and aims to prevent defects. Quality Control (QC) is product oriented and aims to find defects.
+
+3. What is the difference between verification and validation?
+Verification checks whether we are building the product right, through reviews and walkthroughs. Validation checks whether we are building the right product, by executing the software.
+
+4. What is SDLC?
+SDLC is the Software Development Life Cycle. Its phases are requirement analysis, design, development, testing, deployment and maintenance.
+
+5. What is STLC?
+STLC is the Software Testing Life Cycle. Its phases are requirement analysis, test planning, test case development, environment setup, test execution and test closure.
+
+6. What is a test plan?
+A test plan is a document that describes the testing scope, approach, resources, schedule and risks.
+
+7. What is a test case?
+A test case is a set of preconditions, steps, test data and expected results used to verify a specific functionality.
+
+8. What is the difference between severity and priority?
+Severity is the impact of a defect on the application. Priority is how urgently the defect must be fixed.
+
+9. Give an example of high severity and low priority.
+A crash in a feature that users very rarely use.
+
+10. Give an example of low severity and high priority.
+A spelling mistake in the company name on the home page.
+
+11. What is the defect life cycle?
+A typical defect moves through New, Assigned, Open, Fixed, Retest and Closed. It can also be Reopened, Rejected, Deferred or marked as Duplicate.
+
+12. What is the difference between smoke testing and sanity testing?
+Smoke testing is a broad, shallow check that a new build is stable enough for testing. Sanity testing is a narrow, focused check of a specific change or fix.
+
+13. What is the difference between retesting and regression testing?
+Retesting confirms that a specific defect has been fixed. Regression testing checks that changes have not broken existing functionality.
+
+14. What is the difference between black box and white box testing?
+Black box testing checks functionality without knowledge of the internal code. White box testing checks the internal code, logic and structure.
+
+15. What is boundary value analysis?
+It is a test design technique that tests values at and around the limits of a range. For a range of 1 to 100, test 0, 1, 2, 99, 100 and 101.
+
+16. What is equivalence partitioning?
+It is a test design technique that divides input data into groups expected to behave the same way, and tests one value from each group.
+
+17. What is User Acceptance Testing (UAT)?
+UAT is testing performed by end users or the client to confirm that the software meets business needs before release.
+
+18. What are entry and exit criteria?
+Entry criteria are conditions that must be met before testing starts. Exit criteria are conditions that must be met before testing ends.
