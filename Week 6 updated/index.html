@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Review | AI Generator</title>
+  <meta name="description" content="AI review of GitHub pull requests and commits.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#url">Skip to the review form</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <div class="brand">
+        <img id="logo" src="assets/logo.svg" alt="" width="40" height="40">
+        <div>
+          <strong data-config="orgName">AI Generator</strong>
+          <span data-config="productName">Code Review</span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-ghost" id="settings-open">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg>
+        Connection
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Review a change before it merges</h1>
+        <p>Paste a GitHub pull request or commit link. You get a score, findings by severity and suggested fixes.</p>
+
+        <form id="form" class="review-form" novalidate>
+          <div class="field grow">
+            <label for="url">Pull request or commit link</label>
+            <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://github.com/owner/repository/pull/12" aria-describedby="url-error">
+          </div>
+          <div class="field">
+            <label for="focus">Review focus</label>
+            <select id="focus">
+              <option value="all">Everything</option>
+              <option value="security">Security</option>
+              <option value="performance">Performance</option>
+              <option value="readability">Readability</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" id="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <span>Review code</span>
+          </button>
+          <p id="url-error" class="field-error" role="alert" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <div class="wrap layout">
+      <section class="panel result" aria-labelledby="result-title">
+        <h2 id="result-title" class="sr-only">Review result</h2>
+        <p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+
+        <div id="state-empty" class="state">
+          <svg class="state-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>
+          <h3>No review yet</h3>
+          <p>Your report appears here after you submit a link.</p>
+        </div>
+
+        <div id="state-loading" class="state" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <h3>Reviewing your change</h3>
+          <p>n8n is reading the diff from GitHub and asking the AI model. <span id="elapsed">0 s</span></p>
+          <div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <button type="button" class="btn btn-secondary" id="cancel">Cancel review</button>
+        </div>
+
+        <div id="state-error" class="state is-error" role="alert" hidden>
+          <svg class="state-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"/></svg>
+          <h3 id="error-title"></h3>
+          <p id="error-message"></p>
+          <button type="button" class="btn btn-secondary" id="retry">Try again</button>
+        </div>
+
+        <article id="state-success" hidden>
+          <div class="notice success">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+            <span id="success-text">Review complete</span>
+          </div>
+          <div id="truncated" class="notice warning" hidden></div>
+
+          <div class="summary">
+            <div>
+              <h3 id="report-repo"></h3>
+              <p><a id="report-link" target="_blank" rel="noopener noreferrer"></a></p>
+              <span id="verdict" class="verdict"></span>
+            </div>
+            <div class="score" id="score-box">
+              <strong id="score"></strong><span>out of 100</span>
+            </div>
+          </div>
+
+          <div class="change-map">
+            <h4>Changed files</h4>
+            <ul id="files"></ul>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" id="copy">Copy report</button>
+            <button type="button" class="btn btn-secondary" id="download">Download report</button>
+          </div>
+
+          <div id="report" class="report"></div>
+        </article>
+      </section>
+
+      <aside class="side">
+        <section class="panel">
+          <h2>Recent reviews</h2>
+          <p id="history-empty" class="muted">Reviews you run in this browser are listed here.</p>
+          <ul id="history" class="history"></ul>
+          <button type="button" class="link-button" id="history-clear" hidden>Clear list</button>
+        </section>
+        <section class="panel">
+          <h2>What gets checked</h2>
+          <ul class="checks">
+            <li>Correctness and error handling</li>
+            <li>Secrets and unsafe input</li>
+            <li>Performance</li>
+            <li>Readability and duplication</li>
+            <li>Test coverage</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <strong data-config="orgName">AI Generator</strong>
+        <p data-config="footerNote"></p>
+      </div>
+      <div class="footer-meta">
+        <a id="contact" href="mailto:engineering@example.com">engineering@example.com</a>
+        <span>© <span id="year"></span> <span data-config="orgName">AI Generator</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog" id="settings-form">
+      <h2 id="settings-title">n8n connection</h2>
+      <label for="webhook">Webhook URL</label>
+      <input id="webhook" type="url" spellcheck="false">
+      <div class="presets">
+        <button type="button" class="link-button" id="use-prod">Use production URL</button>
+        <button type="button" class="link-button" id="use-test">Use test URL</button>
+      </div>
+      <p id="webhook-error" class="field-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" id="settings-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save URL</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
